@@ -3,6 +3,7 @@ from enum import StrEnum
 API_VERSION_1 = "api/v1"
 API_VERSION_2 = "api/v2"
 
+
 class SessyApiCommand(StrEnum):
     CT_DETAILS = f"{API_VERSION_1}/ct/details"
     DYNAMIC_SCHEDULE_LEGACY = f"{API_VERSION_1}/dynamic/schedule"
@@ -14,20 +15,20 @@ class SessyApiCommand(StrEnum):
     METER_STATUS = f"{API_VERSION_1}/meter/status"
 
     MODBUS_DETAILS = f"{API_VERSION_1}/modbus/details"
-    
+
     NETWORK_SCAN = f"{API_VERSION_1}/network/scan"
     NETWORK_STATUS = f"{API_VERSION_1}/network/status"
     OTA_CHECK = f"{API_VERSION_1}/ota/check"
     OTA_START = f"{API_VERSION_1}/ota/start"
     OTA_STATUS = f"{API_VERSION_1}/ota/status"
-    
+
     POWER_SETPOINT = f"{API_VERSION_1}/power/setpoint"
-    POWER_STATUS = f"{API_VERSION_1}/power/status"
+    POWER_STATUS = f"{API_VERSION_2}/power/status"
     POWER_STRATEGY = f"{API_VERSION_1}/power/active_strategy"
 
     P1_DETAILS = f"{API_VERSION_2}/p1/details"
     P1_STATUS = f"{API_VERSION_1}/p1/status"
-    
+
     SYSTEM_SETTINGS = f"{API_VERSION_1}/system/settings"
     SYSTEM_INFO = f"{API_VERSION_1}/system/info"
     SYSTEM_RESTART = f"{API_VERSION_1}/system/restart"
@@ -41,6 +42,7 @@ class SessyPowerStrategy(StrEnum):
     IDLE = "POWER_STRATEGY_IDLE"
     SESSY_CONNECT = "POWER_STRATEGY_SESSY_CONNECT"
     ECO = "POWER_STRATEGY_ECO"
+
 
 class SessySystemState(StrEnum):
     RUNNING_SAFE = "SYSTEM_STATE_RUNNING_SAFE"
@@ -58,6 +60,7 @@ class SessySystemState(StrEnum):
     BATTERY_EMPTY = "SYSTEM_STATE_BATTERY_EMPTY"
     OVERRIDE_BATTERY_UNDERVOLTAGE = "SYSTEM_STATE_OVERRIDE_BATTERY_UNDERVOLTAGE"
 
+
 class SessyP1State(StrEnum):
     NOT_CONNECTED = "P1_NOT_CONNECTED"
     DATA_VALIDITY_ERROR = "P1_DATAVALIDITY_ERR"
@@ -65,16 +68,19 @@ class SessyP1State(StrEnum):
     PARSE_ERROR = "P1_PARSE_ERR"
     OK = "P1_OK"
 
+
 class SessyModbusState(StrEnum):
     DISABLED = "MODBUS_DISABLED"
     ERROR = "MODBUS_ERROR"
     OK = "MODBUS_OK"
     UNSUPPORTED = "MODBUS_UNSUPPORTED"
 
+
 class SessyOtaTarget(StrEnum):
     SELF = "OTA_TARGET_SELF"
     SERIAL = "OTA_TARGET_SERIAL"
-    ALL = "OTA_TARGET_ALL"  # available as of version 1.5.1
+    ALL = "OTA_TARGET_ALL"
+
 
 class SessyOtaState(StrEnum):
     FAILED = "OTA_UPDATE_FAILED"

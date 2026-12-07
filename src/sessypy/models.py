@@ -25,6 +25,7 @@ class SessyPowerStatusDevice(TypedDict):
     external_power: int
     pack_voltage: int
     power_setpoint: int
+    strategy_setpoint: int
     system_state: SessySystemState
     system_state_details: str
     frequency: int
@@ -33,7 +34,7 @@ class SessyPowerStatusDevice(TypedDict):
 
 
 class SessyPowerStatus(TypedDict):
-    """Full Dongle power status payload."""
+    """Full v1 Dongle power status payload."""
 
     sessy: SessyPowerStatusDevice
     renewable_energy_phase1: SessyPhase
@@ -41,11 +42,75 @@ class SessyPowerStatus(TypedDict):
     renewable_energy_phase3: SessyPhase
 
 
+class SessyOperatingState(TypedDict):
+    """Operating state flags returned by /api/v2/power/status."""
+
+    initialising: bool
+    error: bool
+    standby: bool
+    empty: bool
+    full: bool
+    grid_directives_active: bool
+    battery_recovery: bool
+    battery_dead: bool
+
+
+class SessyInverterStatus(TypedDict):
+    """Status and setpoint details for an inverter."""
+
+    phase: float
+    power: float
+    current: float
+    actual_setpoint_power: float
+    strategy_setpoint_power: float | None
+    power_range_start: float
+    power_range_end: float
+    index: NotRequired[float]
+
+
+class SessyPowerStatusV2Device(TypedDict):
+    """Sessy device status returned by /api/v2/power/status."""
+
+    state_of_charge: float
+    external_power: float
+    pack_voltage: float
+    operating_state: SessyOperatingState
+    total_power: float
+    strategy_overridden: bool
+    total_power_range_start: float
+    total_power_range_end: float
+    total_setpoint: float | None
+    override_setpoint: float | None
+    inverters: list[SessyInverterStatus]
+
+
+class SessyGridStatus(TypedDict):
+    """Grid measurements returned by /api/v2/power/status."""
+
+    phase_voltage: list[float]
+    frequency: float
+
+
+class SessySolarStatus(TypedDict):
+    """Solar measurements returned by /api/v2/power/status."""
+
+    pv_power: list[float]
+    pv_current: list[float]
+
+
+class SessyPowerStatusV2(TypedDict):
+    """Full v2 Dongle power status payload."""
+
+    sessy: SessyPowerStatusV2Device
+    grid: SessyGridStatus
+    solar: SessySolarStatus
+
+
 class SessyActivePowerStrategy(TypedDict):
     """Active power strategy response."""
 
     strategy: SessyPowerStrategy
-    status: NotRequired[str]
+    status: str
 
 
 class SessyPowerSetpoint(TypedDict):
@@ -166,6 +231,27 @@ class GridTargetGet(TypedDict):
     grid_target: int
 
 
+class SessyNetworkInterfaceStatus(TypedDict):
+    """Network interface details returned by /api/v1/network/status."""
+
+    ip_addr: str
+    mac: str
+
+
+class SessyWifiStatus(SessyNetworkInterfaceStatus):
+    """Wireless connection details returned by /api/v1/network/status."""
+
+    rssi: int
+    ssid: str | None
+
+
+class SessyNetworkStatus(TypedDict):
+    """Network status returned by /api/v1/network/status."""
+
+    wifi_sta: SessyWifiStatus
+    eth: SessyNetworkInterfaceStatus
+
+
 class GridTargetSet(TypedDict):
     """Grid target payload used by POST /api/v1/meter/grid_target."""
 
@@ -191,8 +277,17 @@ __all__ = [
     "SessyEnergyPrice",
     "SessyEnergyStatus",
     "SessyEnergyValue",
+    "SessyGridStatus",
+    "SessyInverterStatus",
+    "SessyNetworkInterfaceStatus",
+    "SessyNetworkStatus",
+    "SessyOperatingState",
     "SessyPhase",
     "SessyPowerSetpoint",
     "SessyPowerStatus",
     "SessyPowerStatusDevice",
+    "SessyPowerStatusV2",
+    "SessyPowerStatusV2Device",
+    "SessySolarStatus",
+    "SessyWifiStatus",
 ]

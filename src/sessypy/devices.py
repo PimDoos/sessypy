@@ -1,5 +1,16 @@
 from .const import SessyApiCommand, SessyOtaTarget, SessyPowerStrategy
 from .api import SessyApi
+from .models import (
+    ApiOkResponse,
+    GridTargetGet,
+    ModbusDetails,
+    P1Details,
+    SessyActivePowerStrategy,
+    SessyDynamicSchedule,
+    SessyEnergyStatus,
+    SessyNetworkStatus,
+    SessyPowerStatusV2,
+)
 from .util import SessyConnectionException, SessyNotSupportedException
 import logging
 
@@ -49,7 +60,7 @@ class SessyDevice():
     async def get_network_scan(self):
         return await self.api.get(SessyApiCommand.NETWORK_SCAN)
     
-    async def get_network_status(self):
+    async def get_network_status(self) -> SessyNetworkStatus:
         return await self.api.get(SessyApiCommand.NETWORK_STATUS)
     
     async def get_system_info(self):
@@ -80,29 +91,29 @@ class SessyBattery(SessyDevice):
     def model(self):
         return "WiFi Dongle"
     
-    async def get_dynamic_schedule(self):
+    async def get_dynamic_schedule(self) -> SessyDynamicSchedule:
         return await self.api.get(SessyApiCommand.DYNAMIC_SCHEDULE)
     
     async def get_dynamic_schedule_legacy(self):
         return await self.api.get(SessyApiCommand.DYNAMIC_SCHEDULE_LEGACY)
     
-    async def get_energy_status(self):
+    async def get_energy_status(self) -> SessyEnergyStatus:
         return await self.api.get(SessyApiCommand.ENERGY_STATUS)
     
-    async def get_power_status(self):
+    async def get_power_status(self) -> SessyPowerStatusV2:
         return await self.api.get(SessyApiCommand.POWER_STATUS)
     
-    async def set_power_setpoint(self, setpoint: int):
+    async def set_power_setpoint(self, setpoint: int) -> ApiOkResponse:
         return await self.api.post(SessyApiCommand.POWER_SETPOINT, {"setpoint": setpoint})
     
-    async def get_power_strategy(self):
+    async def get_power_strategy(self) -> SessyActivePowerStrategy:
         return await self.api.get(SessyApiCommand.POWER_STRATEGY)
     
-    async def set_power_strategy(self, strategy: SessyPowerStrategy):
+    async def set_power_strategy(self, strategy: SessyPowerStrategy) -> ApiOkResponse:
         return await self.api.post(SessyApiCommand.POWER_STRATEGY, {"strategy": strategy})
 
 class SessyMeter(SessyDevice):
-    async def get_grid_target(self):
+    async def get_grid_target(self) -> GridTargetGet:
         return await self.api.get(SessyApiCommand.METER_GRID_TARGET)
     
     async def set_grid_target(self, grid_target: int):
@@ -116,10 +127,10 @@ class SessyP1Meter(SessyMeter):
     def model(self):
         return "P1 Meter"
     
-    async def get_p1_details(self):
+    async def get_p1_details(self) -> P1Details:
         return await self.api.get(SessyApiCommand.P1_DETAILS)
     
-    async def get_modbus_details(self):
+    async def get_modbus_details(self) -> ModbusDetails:
         return await self.api.get(SessyApiCommand.MODBUS_DETAILS)
 
 class SessyCTMeter(SessyMeter):
@@ -130,7 +141,7 @@ class SessyCTMeter(SessyMeter):
     async def get_ct_details(self):
         return await self.api.get(SessyApiCommand.CT_DETAILS)
     
-    async def get_energy_status(self):
+    async def get_energy_status(self) -> SessyEnergyStatus:
         return await self.api.get(SessyApiCommand.ENERGY_STATUS)
 	
 
