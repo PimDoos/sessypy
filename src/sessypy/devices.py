@@ -138,7 +138,7 @@ class SessyBattery(SessyDongle):
     """
 
 
-class SessyPlus(SessyStorageDevice):
+class SessySystemController(SessyStorageDevice):
     """
     Sessy Plus device class
     """
@@ -193,7 +193,7 @@ class SessyCTMeter(SessyMeter):
     async def get_ct_details(self):
         return await self.api.get(SessyApiCommand.CT_DETAILS)
 
-    async def get_energy_status(self) -> SessyEnergyStatus:
+    async def get_energy_status(self):  # TODO add schema
         return await self.api.get(SessyApiCommand.ENERGY_STATUS)
 
 
@@ -207,7 +207,7 @@ async def get_sessy_device(host: str, username: str, password: str) -> SessyDevi
         "C": SessyCTMeter,
         "D": SessyDongle,
         "P": SessyP1Meter,
-        "S": SessyPlus,
+        "S": SessySystemController,
     }
 
     # Setup the API connection
