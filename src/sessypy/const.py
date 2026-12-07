@@ -23,7 +23,9 @@ class SessyApiCommand(StrEnum):
     OTA_STATUS = f"{API_VERSION_1}/ota/status"
 
     POWER_SETPOINT = f"{API_VERSION_1}/power/setpoint"
-    POWER_STATUS = f"{API_VERSION_2}/power/status"
+    POWER_STATUS_V1 = f"{API_VERSION_1}/power/status"
+    POWER_STATUS_V2 = f"{API_VERSION_2}/power/status"
+    POWER_STATUS = f"{API_VERSION_1}/power/status"
     POWER_STRATEGY = f"{API_VERSION_1}/power/active_strategy"
 
     P1_DETAILS = f"{API_VERSION_2}/p1/details"

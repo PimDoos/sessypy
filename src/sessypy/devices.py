@@ -9,6 +9,7 @@ from .models import (
     SessyDynamicSchedule,
     SessyEnergyStatus,
     SessyNetworkStatus,
+    SessyPowerStatus,
     SessyPowerStatusV2,
 )
 from .util import SessyConnectionException, SessyNotSupportedException
@@ -104,8 +105,11 @@ class SessyStorageDevice(SessyDevice):
     async def get_energy_status(self) -> SessyEnergyStatus:
         return await self.api.get(SessyApiCommand.ENERGY_STATUS)
 
-    async def get_power_status(self) -> SessyPowerStatusV2:
-        return await self.api.get(SessyApiCommand.POWER_STATUS)
+    async def get_power_status(self) -> SessyPowerStatus:
+        return await self.api.get(SessyApiCommand.POWER_STATUS_V1)
+
+    async def get_power_status_v2(self) -> SessyPowerStatusV2:
+        return await self.api.get(SessyApiCommand.POWER_STATUS_V2)
 
     async def set_power_setpoint(self, setpoint: int) -> ApiOkResponse:
         return await self.api.post(
