@@ -203,6 +203,7 @@ async def get_sessy_device(host: str, username: str, password: str) -> SessyDevi
         "C": SessyCTMeter,
         "D": SessyDongle,
         "P": SessyP1Meter,
+        "S": SessyPlus,
     }
 
     # Setup the API connection
