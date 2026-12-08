@@ -1,19 +1,20 @@
-from .const import SessyApiCommand, SessyOtaTarget, SessyPowerStrategy
+import logging
+
 from .api import SessyApi
+from .const import SessyApiCommand, SessyOtaTarget, SessyPowerStrategy
 from .models import (
+    ActivePowerStrategy,
     ApiOkResponse,
+    DynamicSchedule,
+    EnergyStatus,
     GridTargetGet,
     ModbusDetails,
+    NetworkStatus,
     P1Details,
-    SessyActivePowerStrategy,
-    SessyDynamicSchedule,
-    SessyEnergyStatus,
-    SessyNetworkStatus,
-    SessyPowerStatus,
-    SessyPowerStatusV2,
+    PowerStatusV1,
+    PowerStatusV2,
 )
 from .util import SessyConnectionException, SessyNotSupportedException
-import logging
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -62,7 +63,7 @@ class SessyDevice:
     async def get_network_scan(self):
         return await self.api.get(SessyApiCommand.NETWORK_SCAN)
 
-    async def get_network_status(self) -> SessyNetworkStatus:
+    async def get_network_status(self) -> NetworkStatus:
         return await self.api.get(SessyApiCommand.NETWORK_STATUS)
 
     async def get_system_info(self):
@@ -96,19 +97,19 @@ class SessyStorageDevice(SessyDevice):
     Base class for Sessy storage devices (Sessy Dongle and Sessy Plus)
     """
 
-    async def get_dynamic_schedule(self) -> SessyDynamicSchedule:
+    async def get_dynamic_schedule(self) -> DynamicSchedule:
         return await self.api.get(SessyApiCommand.DYNAMIC_SCHEDULE)
 
     async def get_dynamic_schedule_legacy(self):
         return await self.api.get(SessyApiCommand.DYNAMIC_SCHEDULE_LEGACY)
 
-    async def get_energy_status(self) -> SessyEnergyStatus:
+    async def get_energy_status(self) -> EnergyStatus:
         return await self.api.get(SessyApiCommand.ENERGY_STATUS)
 
-    async def get_power_status(self) -> SessyPowerStatus:
+    async def get_power_status(self) -> PowerStatusV1:
         return await self.api.get(SessyApiCommand.POWER_STATUS_V1)
 
-    async def get_power_status_v2(self) -> SessyPowerStatusV2:
+    async def get_power_status_v2(self) -> PowerStatusV2:
         return await self.api.get(SessyApiCommand.POWER_STATUS_V2)
 
     async def set_power_setpoint(self, setpoint: int) -> ApiOkResponse:
@@ -116,7 +117,7 @@ class SessyStorageDevice(SessyDevice):
             SessyApiCommand.POWER_SETPOINT, {"setpoint": setpoint}
         )
 
-    async def get_power_strategy(self) -> SessyActivePowerStrategy:
+    async def get_power_strategy(self) -> ActivePowerStrategy:
         return await self.api.get(SessyApiCommand.POWER_STRATEGY)
 
     async def set_power_strategy(self, strategy: SessyPowerStrategy) -> ApiOkResponse:

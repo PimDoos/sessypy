@@ -9,7 +9,7 @@ from typing import Literal, NotRequired, TypedDict
 from .const import SessyModbusState, SessyP1State, SessyPowerStrategy, SessySystemState
 
 
-class SessyPhase(TypedDict):
+class Phase(TypedDict):
     """Single phase grid/renewable power data."""
 
     voltage_rms: float
@@ -17,7 +17,7 @@ class SessyPhase(TypedDict):
     power: int
 
 
-class SessyPowerStatusDevice(TypedDict):
+class PowerStatusV1Device(TypedDict):
     """Status object returned by /api/v1/power/status."""
 
     state_of_charge: float
@@ -33,16 +33,16 @@ class SessyPowerStatusDevice(TypedDict):
     strategy_overridden: bool
 
 
-class SessyPowerStatus(TypedDict):
+class PowerStatusV1(TypedDict):
     """Full v1 Dongle power status payload."""
 
-    sessy: SessyPowerStatusDevice
-    renewable_energy_phase1: SessyPhase
-    renewable_energy_phase2: SessyPhase
-    renewable_energy_phase3: SessyPhase
+    sessy: PowerStatusV1Device
+    renewable_energy_phase1: Phase
+    renewable_energy_phase2: Phase
+    renewable_energy_phase3: Phase
 
 
-class SessyOperatingState(TypedDict):
+class OperatingState(TypedDict):
     """Operating state flags returned by /api/v2/power/status."""
 
     initialising: bool
@@ -55,7 +55,7 @@ class SessyOperatingState(TypedDict):
     battery_dead: bool
 
 
-class SessyInverterStatus(TypedDict):
+class InverterStatus(TypedDict):
     """Status and setpoint details for an inverter."""
 
     phase: float
@@ -68,74 +68,74 @@ class SessyInverterStatus(TypedDict):
     index: NotRequired[float]
 
 
-class SessyPowerStatusV2Device(TypedDict):
+class PowerStatusV2Device(TypedDict):
     """Sessy device status returned by /api/v2/power/status."""
 
     state_of_charge: float
     external_power: float
     pack_voltage: float
-    operating_state: SessyOperatingState
+    operating_state: OperatingState
     total_power: float
     strategy_overridden: bool
     total_power_range_start: float
     total_power_range_end: float
     total_setpoint: float | None
     override_setpoint: float | None
-    inverters: list[SessyInverterStatus]
+    inverters: list[InverterStatus]
 
 
-class SessyGridStatus(TypedDict):
+class GridStatus(TypedDict):
     """Grid measurements returned by /api/v2/power/status."""
 
     phase_voltage: list[float]
     frequency: float
 
 
-class SessySolarStatus(TypedDict):
+class SolarStatus(TypedDict):
     """Solar measurements returned by /api/v2/power/status."""
 
     pv_power: list[float]
     pv_current: list[float]
 
 
-class SessyPowerStatusV2(TypedDict):
+class PowerStatusV2(TypedDict):
     """Full v2 Dongle power status payload."""
 
-    sessy: SessyPowerStatusV2Device
-    grid: SessyGridStatus
-    solar: SessySolarStatus
+    sessy: PowerStatusV2Device
+    grid: GridStatus
+    solar: SolarStatus
 
 
-class SessyActivePowerStrategy(TypedDict):
+class ActivePowerStrategy(TypedDict):
     """Active power strategy response."""
 
     strategy: SessyPowerStrategy
     status: str
 
 
-class SessyPowerSetpoint(TypedDict):
+class PowerSetpoint(TypedDict):
     """Setpoint payload for /api/v1/power/setpoint."""
 
     setpoint: int
 
 
-class SessyEnergyValue(TypedDict):
+class EnergyValue(TypedDict):
     """Import/export energy totals for a device or phase."""
 
     import_wh: float
     export_wh: float
 
 
-class SessyEnergyStatus(TypedDict):
+class EnergyStatus(TypedDict):
     """Energy meter totals returned by /api/v1/energy/status."""
 
-    sessy_energy: SessyEnergyValue
-    energy_phase1: SessyEnergyValue
-    energy_phase2: SessyEnergyValue
-    energy_phase3: SessyEnergyValue
+    sessy_energy: EnergyValue
+    energy_phase1: EnergyValue
+    energy_phase2: EnergyValue
+    energy_phase3: EnergyValue
 
 
-class SessyDynamicScheduleEntry(TypedDict):
+class DynamicScheduleEntry(TypedDict):
     """Scheduled power slot from the dynamic schedule API."""
 
     start_time: int
@@ -143,7 +143,7 @@ class SessyDynamicScheduleEntry(TypedDict):
     power: int
 
 
-class SessyEnergyPrice(TypedDict):
+class EnergyPrice(TypedDict):
     """Price slot from the dynamic schedule API."""
 
     start_time: int
@@ -151,11 +151,11 @@ class SessyEnergyPrice(TypedDict):
     price: int
 
 
-class SessyDynamicSchedule(TypedDict):
+class DynamicSchedule(TypedDict):
     """Dynamic schedule payload from /api/v2/dynamic/schedule."""
 
-    dynamic_schedule: list[SessyDynamicScheduleEntry] | None
-    energy_prices: list[SessyEnergyPrice] | None
+    dynamic_schedule: list[DynamicScheduleEntry] | None
+    energy_prices: list[EnergyPrice] | None
 
 
 class ModbusPhaseDetails(TypedDict):
@@ -231,25 +231,25 @@ class GridTargetGet(TypedDict):
     grid_target: int
 
 
-class SessyNetworkInterfaceStatus(TypedDict):
+class NetworkInterfaceStatus(TypedDict):
     """Network interface details returned by /api/v1/network/status."""
 
     ip_addr: str
     mac: str
 
 
-class SessyWifiStatus(SessyNetworkInterfaceStatus):
+class WifiStatus(NetworkInterfaceStatus):
     """Wireless connection details returned by /api/v1/network/status."""
 
     rssi: int
     ssid: str | None
 
 
-class SessyNetworkStatus(TypedDict):
+class NetworkStatus(TypedDict):
     """Network status returned by /api/v1/network/status."""
 
-    wifi_sta: SessyWifiStatus
-    eth: SessyNetworkInterfaceStatus
+    wifi_sta: WifiStatus
+    eth: NetworkInterfaceStatus
 
 
 class GridTargetSet(TypedDict):
@@ -265,29 +265,29 @@ class ApiOkResponse(TypedDict):
 
 
 __all__ = [
+    "ActivePowerStrategy",
     "ApiOkResponse",
+    "DynamicSchedule",
+    "DynamicScheduleEntry",
+    "EnergyPrice",
+    "EnergyStatus",
+    "EnergyValue",
+    "GridStatus",
     "GridTargetGet",
     "GridTargetSet",
+    "InverterStatus",
     "ModbusDetails",
     "ModbusPhaseDetails",
+    "NetworkInterfaceStatus",
+    "NetworkStatus",
+    "OperatingState",
     "P1Details",
-    "SessyActivePowerStrategy",
-    "SessyDynamicSchedule",
-    "SessyDynamicScheduleEntry",
-    "SessyEnergyPrice",
-    "SessyEnergyStatus",
-    "SessyEnergyValue",
-    "SessyGridStatus",
-    "SessyInverterStatus",
-    "SessyNetworkInterfaceStatus",
-    "SessyNetworkStatus",
-    "SessyOperatingState",
-    "SessyPhase",
-    "SessyPowerSetpoint",
-    "SessyPowerStatus",
-    "SessyPowerStatusDevice",
-    "SessyPowerStatusV2",
-    "SessyPowerStatusV2Device",
-    "SessySolarStatus",
-    "SessyWifiStatus",
+    "Phase",
+    "PowerSetpoint",
+    "PowerStatusV1",
+    "PowerStatusV1Device",
+    "PowerStatusV2",
+    "PowerStatusV2Device",
+    "SolarStatus",
+    "WifiStatus",
 ]
