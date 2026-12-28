@@ -198,6 +198,22 @@ class SessyCTMeter(SessyMeter):
         return await self.api.get(SessyApiCommand.ENERGY_STATUS)
 
 
+class SessyHub(SessyMeter):
+    """
+    Sessy Hub device class
+    """
+
+    @property
+    def model(self):
+        return "Hub"
+
+    async def get_p1_details(self) -> P1Details:
+        return await self.api.get(SessyApiCommand.P1_DETAILS)
+
+    async def get_modbus_details(self) -> ModbusDetails:
+        return await self.api.get(SessyApiCommand.MODBUS_DETAILS)
+
+
 """Connect to the API and determine the device type"""
 
 
@@ -209,6 +225,7 @@ async def get_sessy_device(host: str, username: str, password: str) -> SessyDevi
         "D": SessyDongle,
         "P": SessyP1Meter,
         "S": SessySystemController,
+        "H": SessyHub,
     }
 
     # Setup the API connection
