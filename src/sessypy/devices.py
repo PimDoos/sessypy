@@ -218,10 +218,8 @@ class SessyHub(SessyMeter):
         return await self.api.get(SessyApiCommand.MODBUS_DETAILS)
 
 
-"""Connect to the API and determine the device type"""
-
-
 async def get_sessy_device(host: str, username: str, password: str) -> SessyDevice:
+    """Connects to the API and determine the device type"""
 
     DEVICE_TYPE_LOOKUP = {
         "A": None,  # AC Board has no API
@@ -238,13 +236,13 @@ async def get_sessy_device(host: str, username: str, password: str) -> SessyDevi
     # Fetch the system info API to determine the device type
     try:
         system_info: dict = await api.get(SessyApiCommand.SYSTEM_INFO)
-        _LOGGER.debug(f"System info for {host}: {system_info}")
+        _LOGGER.debug("System info for %s: %s", host, system_info)
     except SessyConnectionException as e:
-        _LOGGER.error(f"Failed to connect to {host}: {e}")
+        _LOGGER.error("Failed to connect to %s: %s", host, e)
         await api.close()
         raise SessyConnectionException from e
     except SessyNotSupportedException as e:
-        _LOGGER.error(f"Device at {host} is not supported: {e}")
+        _LOGGER.error("Device at %s is not supported: %s", host, e)
         await api.close()
         raise SessyNotSupportedException from e
 
@@ -253,12 +251,15 @@ async def get_sessy_device(host: str, username: str, password: str) -> SessyDevi
     if not serial_number or serial_number == "unknown":
         if username:
             _LOGGER.debug(
-                f"Failed to detect serial number for device at '{host}', using username '{username}' as serial number"
+                "Failed to detect serial number for device at '%s', using username '%s' as serial number",
+                host,
+                username,
             )
             serial_number = username.upper()
         else:
             _LOGGER.error(
-                f"Discovery failed: Could not get the serial number for '{host}'"
+                "Discovery failed: Could not get the serial number for '%s'",
+                host,
             )
             await api.close()
             raise SessyNotSupportedException(
@@ -269,7 +270,10 @@ async def get_sessy_device(host: str, username: str, password: str) -> SessyDevi
 
     if DEVICE_TYPE_LOOKUP.get(model_id) is None:
         _LOGGER.error(
-            f"Unknown device type '{model_id}' at '{host}' with serial number '{serial_number}' is not supported"
+            "Unknown device type '%s' at '%s' with serial number '%s' is not supported",
+            model_id,
+            host,
+            serial_number,
         )
         await api.close()
         raise SessyNotSupportedException(
@@ -280,12 +284,16 @@ async def get_sessy_device(host: str, username: str, password: str) -> SessyDevi
 
     if device_class:
         _LOGGER.debug(
-            f"Creating device instance for {device_class.__name__} with serial number {serial_number}"
+            "Creating device instance for %s with serial number %s",
+            device_class.__name__,
+            serial_number,
         )
         return device_class(api)
     else:
         _LOGGER.debug(
-            f"Device at {host} with serial number {serial_number} does not match any known device profiles"
+            "Device at %s with serial number %s does not match any known device profiles",
+            host,
+            serial_number,
         )
         # Close the API connection before raising the exception
         await api.close()

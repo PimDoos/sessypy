@@ -25,24 +25,35 @@ class SessyApi:
     async def request(self, method: str, command: SessyApiCommand, data = None):
         try:
             url = self._command_url(command)
-            _LOGGER.debug(f"Sending {method} request to {url} with data {data}")
+            _LOGGER.debug("Sending %s request to %s with data %s", method, url, data)
             response = await self.session.request(method, url, json = data)
             return await response.json()
         
         except ClientConnectionError as e:
-            _LOGGER.debug(f"{method} request to {url} raised a connection error: {e}")
+            _LOGGER.debug("%s request to %s raised a connection error: %s", method, url, e)
             raise SessyConnectionException from e
     
         except TimeoutError as e:
-            _LOGGER.debug(f"{method} request to {url} timed out: {e}")
+            _LOGGER.debug("%s request to %s timed out: %s", method, url, e)
             raise SessyConnectionException from e
         
         except ContentTypeError as e:
-            _LOGGER.debug(f"{method} request to {url} returned content of an unexpected type: {e.message}")
+            _LOGGER.debug(
+                "%s request to %s returned content of an unexpected type: %s",
+                method,
+                url,
+                e.message,
+            )
             raise SessyNotSupportedException from e
         
         except ClientResponseError as e:
-            _LOGGER.debug(f"{method} request to {url} returned an error response code: {e.status} {e.message}")
+            _LOGGER.debug(
+                "%s request to %s returned an error response code: %s %s",
+                method,
+                url,
+                e.status,
+                e.message,
+            )
             if e.status == 401:
                 raise SessyLoginException from e
             elif e.status == 500:
