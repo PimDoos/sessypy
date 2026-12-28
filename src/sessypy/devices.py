@@ -127,6 +127,10 @@ class SessyStorageDevice(SessyDevice):
 
 
 class SessyDongle(SessyStorageDevice):
+    """
+    Sessy WiFi Dongle device class
+    """
+
     @property
     def model(self):
         return "WiFi Dongle"
